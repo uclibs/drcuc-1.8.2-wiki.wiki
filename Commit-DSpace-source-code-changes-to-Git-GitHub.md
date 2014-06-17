@@ -1,1 +1,0 @@
-https://github.uc.edu/uclibs/drcuc-1.8.2
