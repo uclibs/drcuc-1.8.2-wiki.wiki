@@ -113,53 +113,50 @@ Current codebase on the machine is checked out from OhioLINK svn.  Current Maste
     * May just want to turn it off - /etc/httpd/conf.d/fastcgi.conf
 
 #### Cron
- be aware of the log summaries produced this way
-   various wrappers around standard DSpace maintenance scripts
-     /home/dspace/bin
-     Send emails on failure (will want to change email address)
- filter-media (...)
-   failure modes (...)
-     Typically either fails and leaves a zero-byte file
-     Or hangs (and leaves a zero-byte file)
-     Not necessarily a good workaround
-SOLR logs
- seemed like a good idea at the time
-   old log queries are sort of useless
-   new log queries are problematic for other reasons (timeout, java crash)
-     not sure I have a useful solution
- be aware that if tomcat is killed or dies unexpectedly, lock files can remain
- this applies to the search component as well
-   dspace/solr/statistics/data/index/???-write.lock
-   dspace/search/???-write.lock
-Tomcat
- Can run out of memory and hang (causing 503 errors)
-   /local/tomcat/logs/catalina.out
- A few custom settings
-   command line arguments in /local/tomcat/bin/setenv.sh
- DSpace caching turned off, so no issues there
-Batch import
- Nothing special, already known to Linda
- procedures/commands (...)
-Index rebuild
- Generally only needed if the set of browsable or searchable fields changes.
-   Browse will generally malfunction until a rebuild is done.
- Can normally be done online, but the related features will not perform correctly while the rebuild is taking place.  Rebuild will probably take multiple hours.
-Logrotate
- Details unknown
-Create new admin account
-$ [dspace]/bin/dspace create-administrator
+* be aware of the log summaries produced this way
+    * various wrappers around standard DSpace maintenance scripts
+        * /home/dspace/bin
+        * Send emails on failure (will want to change email address)
+* filter-media (...)
+    * failure modes (...)
+        * Typically either fails and leaves a zero-byte file
+        * Or hangs (and leaves a zero-byte file)
+        * Not necessarily a good workaround
+* SOLR logs
+    * seemed like a good idea at the time
+        * old log queries are sort of useless
+        * new log queries are problematic for other reasons (timeout, java crash)
+    * not sure I have a useful solution
+    * be aware that if tomcat is killed or dies unexpectedly, lock files can remain
+        * this applies to the search component as well
+        * dspace/solr/statistics/data/index/???-write.lock
+        * dspace/search/???-write.lock
+* Tomcat
+* Can run out of memory and hang (causing 503 errors)
+    * /local/tomcat/logs/catalina.out
+* A few custom settings
+    * command line arguments in /local/tomcat/bin/setenv.sh
+    * DSpace caching turned off, so no issues there
+* Batch import
+    * Nothing special, already known to Linda
+    * procedures/commands (...)
+* Index rebuild
+    * Generally only needed if the set of browsable or searchable fields changes.
+        * Browse will generally malfunction until a rebuild is done.
+    * Can normally be done online, but the related features will not perform correctly while the rebuild is taking place.  Rebuild will probably take multiple hours.
+* Logrotate
+    * Details unknown
+* Create new admin account
+    * `[dspace]/bin/dspace create-administrator`
 
+### Database
+* Occasionally, direct manipulation of the database can be useful or necessary.
+* Can be useful to query item counts, collection sizes, etc.
+* Important tables: bitstream, bitstream2bundle, ..., handle, ...
 
-Database
- Occasionally, direct manipulation of the database can be useful or necessary.
- Can be useful to query item counts, collection sizes, etc.
- Important tables: bitstream, bitstream2bundle, ..., handle, ...
+### Migration
 
-
-Migration
- Latest scripts...
-
-
+Latest scripts...
 
 -------------------
 
