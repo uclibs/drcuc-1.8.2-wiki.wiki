@@ -27,20 +27,22 @@ The XMLUI webapp works in multiple steps, coordinated by Cocoon.  The steps are,
 1. Then the DRI output is run through a theme (matched by URL/handle based on a list in xmlui.xconf), which consists of XSL transformations (the main theme XSL file is specified by the sitemap.xmap in the theme directory).  The themes typically reference dri2xhtml which consists of all the generic layout.  Individual themes typically just have theme specific overrides.  sitemap.xmap also specifies all the peripheral stuff (css/js files, etc.) that will be referenced in the output.
 1. String substitutions are run on the output, based on messages.xml (...).
 
+### Building DSpace
 
-Building DSpace
-Building DSpace is simple (but slow) when it works, and inscrutably impossible when it doesn't.
-The build process uses maven for compilation, and ant for install.
- Basically, each top-level module gets compiled into a separate jar file, which contains the code from its sub-modules.  The webapp modules each get installed in their own webabb, along with all their jar dependencies.
+* Building DSpace is simple (but slow) when it works, and inscrutably impossible when it doesn't.
+* The build process uses maven for compilation, and ant for install.
+* Basically, each top-level module gets compiled into a separate jar file, which contains the code from its sub-modules.  The webapp modules each get installed in their own webabb, along with all their jar dependencies.
 
-Overlays
- Standard DSpace practice puts modifications and additions to code in 'overlays' which reside in the dspace module, under the 'modules' directory.  These get 'laid over' the standard code during the build process.  However, for historical and practical reasons, this has mostly not been done.
+#### Overlays
 
-Commands
+Standard DSpace practice puts modifications and additions to code in 'overlays' which reside in the dspace module, under the 'modules' directory.  These get 'laid over' the standard code during the build process.  However, for historical and practical reasons, this has mostly not been done.
+
+#### Commands
+
 [dspace-source] is /usr/local/src/dspace/drcuc-1.8.2
 
-NB It is entirely possible that there have been in situ modification of the xmlui webapp directory.  Before you rebuild, you will want to preserve the contents of dspace/webapps/xmlui by copying sitemap.xmap and the i18n, static, and themes directories back into [dspace-source]/dspace/modules/xmlui/src/main/webapp.  It is often a good idea to tar them up as a backup before you overwrite them.  That makes it quick to do a revert if something gets messed up.
-NB Likewise, if you should every do 'ant update', you should copy your existing config directory into [dspace-source]/config first, and backup your existing config directory.
+* NB It is entirely possible that there have been in situ modification of the xmlui webapp directory.  Before you rebuild, you will want to preserve the contents of dspace/webapps/xmlui by copying sitemap.xmap and the i18n, static, and themes directories back into [dspace-source]/dspace/modules/xmlui/src/main/webapp.  It is often a good idea to tar them up as a backup before you overwrite them.  That makes it quick to do a revert if something gets messed up.
+* NB Likewise, if you should every do 'ant update', you should copy your existing config directory into [dspace-source]/config first, and backup your existing config directory.
 
 $ cd [dspace-source]/dspace
 $ mvn -Ddb.name=oracle -Pxpdf-mediafilter-support package   [-P !dspace-jspui]
