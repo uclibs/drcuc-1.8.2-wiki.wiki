@@ -160,12 +160,12 @@ Latest scripts...
 
 -------------------
 
-SQL Queries
-IIP Client source code/IIP Server mods
-DRC-in-a-box
- DRC theme examples
-   Slider from main DRC theme
-Migration scripts
-Configurable stats reports (look at central DRC)
-Example of static DRI page
-Export SVN history (1.6-1.8)
+* SQL Queries
+* IIP Client source code/IIP Server mods
+* DRC-in-a-box
+    * DRC theme examples
+    * Slider from main DRC theme
+* Migration scripts
+* Configurable stats reports (look at central DRC)
+* Example of static DRI page
+* Export SVN history (1.6-1.8)
