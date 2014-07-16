@@ -1,9 +1,9 @@
-## System Background
+### System Background
 * DSpace 1.8.2
 * Added multiple modifications for enhancements and bugfixes to support requirements from various sources.  These enhancements have been remerged multiple times through DSpace 1.6 and 1.7
 * Current version 3.0+ (some significant changes, which may make it hard to remerge, deemed not worth trying given the schedule).
  
-## Code Orientation
+### Code Orientation
 
 DSpace code organized as hierarchical set of maven modules.
  Most important are:
