@@ -1,3 +1,5 @@
+(Notes from James Russell)
+
 ### System Background
 * DSpace 1.8.2
 * Added multiple modifications for enhancements and bugfixes to support requirements from various sources.  These enhancements have been remerged multiple times through DSpace 1.6 and 1.7
