@@ -44,26 +44,25 @@ Standard DSpace practice puts modifications and additions to code in 'overlays' 
 * NB It is entirely possible that there have been in situ modification of the xmlui webapp directory.  Before you rebuild, you will want to preserve the contents of dspace/webapps/xmlui by copying sitemap.xmap and the i18n, static, and themes directories back into [dspace-source]/dspace/modules/xmlui/src/main/webapp.  It is often a good idea to tar them up as a backup before you overwrite them.  That makes it quick to do a revert if something gets messed up.
 * NB Likewise, if you should every do 'ant update', you should copy your existing config directory into [dspace-source]/config first, and backup your existing config directory.
 
-$ cd [dspace-source]/dspace
-$ mvn -Ddb.name=oracle -Pxpdf-mediafilter-support package   [-P !dspace-jspui]
-$ cd [dspace-source]/dspace/target/dspace-1.8.2-build
-$ ant update_webapps
-  and/or
-$ ant update_code
+* `cd [dspace-source]/dspace`
+* `mvn -Ddb.name=oracle -Pxpdf-mediafilter-support package   [-P !dspace-jspui]`
+* `cd [dspace-source]/dspace/target/dspace-1.8.2-build`
+* `ant update_webapps` and/or `ant update_code`
 
 See also https://wiki.duraspace.org/display/DSPACE/Rebuild+DSpace
 
-Repos and what not...
- Current codebase on the machine is checked out from OhioLINK svn.  Current Master DSpace code base is in git.  If you want to mess with the code, I would highhly recommend cloning a clean copy of 1.8.2 from git, and then copying the current codebase over it.  (Retain the original copy, of course).
+#### Repos and what not...
+
+Current codebase on the machine is checked out from OhioLINK svn.  Current Master DSpace code base is in git.  If you want to mess with the code, I would highhly recommend cloning a clean copy of 1.8.2 from git, and then copying the current codebase over it.  (Retain the original copy, of course).
  ... there may be a better way with git-svn, which would preserve the history, but I don't know the details...
 
-IDEs
- Local builds with IDEs (and using local tomcat installs) can result in much quicker development/debugging iterations, but setup has always been quite troublesome and tricky.
- There are instructions on the web about local development with NetBeans, YMMV. See https://wiki.duraspace.org/display/DSPACE/How+To+Guides
- Used to use Eclipse, but current versions no longer support the maven nested project model.
+#### IDEs
+* Local builds with IDEs (and using local tomcat installs) can result in much quicker development/debugging iterations, but setup has always been quite troublesome and tricky.
+* There are instructions on the web about local development with NetBeans, YMMV. See https://wiki.duraspace.org/display/DSPACE/How+To+Guides
+* Used to use Eclipse, but current versions no longer support the maven nested project model.
 
+#### Customizations
 
-Customizations
 Statistics
  Problematic, see below
 Input forms
@@ -101,22 +100,23 @@ Faceted search
    dspace.cfg, theme XML and CSS
  (code...)
  
+### Procedures
 
+#### Handle server
 
-Procedures
-Handle server
- Not currently setup to respawn or start on reboot (command...)
-   Probably want to put that into place
-IIP Server
- Log file permissions issue for fastcgi (...)
-   /var/log/httpd needs to be owned by apache:apache for fastcgi to work, but yum updates of httpd reset owner to root:root and consequently IIP Server fails
-   Other failures (JP2 encoding issues) caused crash
- IIP log file growth
-   Currently logs to /tmp/iipsrv.log
-   Can grow quite large
-   May just want to turn it off
-     /etc/httpd/conf.d/fastcgi.conf
-Cron
+* Not currently setup to respawn or start on reboot (command...)
+* Probably want to put that into place
+
+#### IIP Server
+* Log file permissions issue for fastcgi (...)
+* /var/log/httpd needs to be owned by apache:apache for fastcgi to work, but yum updates of httpd reset owner to root:root and consequently IIP Server fails
+* Other failures (JP2 encoding issues) caused crash
+    * IIP log file growth
+    * Currently logs to /tmp/iipsrv.log
+    * Can grow quite large
+    * May just want to turn it off - /etc/httpd/conf.d/fastcgi.conf
+
+#### Cron
  be aware of the log summaries produced this way
    various wrappers around standard DSpace maintenance scripts
      /home/dspace/bin
