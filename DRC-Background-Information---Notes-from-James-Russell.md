@@ -63,42 +63,38 @@ Current codebase on the machine is checked out from OhioLINK svn.  Current Maste
 
 #### Customizations
 
-Statistics
- Problematic, see below
-Input forms
- manual configuration remains in config/input-forms.xml
-   requires restart
- GUI interface provides a fairly literal interface to this file
-   Does not preserve comments
-   does not require restart
- (code...)
-Search by date
- Accepts a variety of formats
-   Specified in dspace.cfg (date.format.N) according to Java standards
- (code...)
-HTML sanitizing
- there for historical reasons, could remove
- (code...) 
-Theme customizations
- UC customizations (mostly cut&paste from standard with minor modifications)
- IIP mixins
-IIP client
- highly customized from original source
- source code... (can be provided, Flash/ActionScript 2?) 
- rebuild instructions unclear
-Custom IM installation (used by filter-media)
- Compiled in JP2 support (jasper)
- I think recent RHEL versions have this by default
-Reload of XMLUI configuration
- Provides online reload of XMLUI configuration, rather than restart
-   When adding new themes
-   Doesn't work if default theme is broken
- Under Control Panel/UC DRC Configuration
-Faceted search
- code exists, but never turned on
- several undocumented things would have to happen
-   dspace.cfg, theme XML and CSS
- (code...)
+* Statistics
+    * Problematic, see below
+* Input forms
+    * manual configuration remains in config/input-forms.xml
+    * requires restart
+    * GUI interface provides a fairly literal interface to this file
+        * Does not preserve comments
+        * does not require restart
+* Search by date
+    * Accepts a variety of formats
+    * Specified in dspace.cfg (date.format.N) according to Java standards
+* HTML sanitizing
+    * there for historical reasons, could remove
+* Theme customizations
+    * UC customizations (mostly cut&paste from standard with minor modifications)
+    * IIP mixins
+* IIP client
+    * highly customized from original source
+    * source code... (can be provided, Flash/ActionScript 2?) 
+    * rebuild instructions unclear
+* Custom IM installation (used by filter-media)
+    * Compiled in JP2 support (jasper)
+    * I think recent RHEL versions have this by default
+* Reload of XMLUI configuration
+    * Provides online reload of XMLUI configuration, rather than restart
+        * When adding new themes
+        * Doesn't work if default theme is broken
+    * Under Control Panel/UC DRC Configuration
+* Faceted search
+    * code exists, but never turned on
+    * several undocumented things would have to happen
+    * dspace.cfg, theme XML and CSS
  
 ### Procedures
 
