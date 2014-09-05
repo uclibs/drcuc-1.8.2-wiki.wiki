@@ -6,4 +6,4 @@ DSpace source code on the production and test servers can be found at /usr/local
 1. Commit changes to Git.
 
 The repository should also be pushed to the **private** remote on UC's Github at https://github.uc.edu/uclibs/drcuc-1.8.2.  Pushing to GitHub requires setting up ssh keys in your account.  You will only be able to push to GitHub while in your own account.  **Don't push while you are the dspace user.**
-`git push origin master`
+`git push origin test-server` or `git push origin production`
