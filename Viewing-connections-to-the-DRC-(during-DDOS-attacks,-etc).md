@@ -8,11 +8,11 @@ Use the steps below to view the current connections to the DRC:
 
 1. In the output you see, the column of IP addresses on the right represents connections to the DRC.  If you see dozens of connections from the same IP address(es), those machines may be involved in an attack that is overloading the DRC server.
 ```
-tcp        0      0 ::ffff:192.168.244.248:80   ::ffff:96.28.7.9:47970      TIME_WAIT   -
-tcp        0      0 ::ffff:192.168.244.248:80   ::ffff:131.123.21.115:7224  TIME_WAIT   -
-tcp        0      0 ::ffff:192.168.244.248:80   ::ffff:10.24.1.11:30183     TIME_WAIT   -
-tcp        0      0 ::ffff:192.168.244.248:80   ::ffff:157.55.39.89:29336   TIME_WAIT   -
-tcp        0      0 ::ffff:192.168.244.248:80   ::ffff:131.123.21.115:61315 TIME_WAIT   -
+tcp        0      0 ::ffff:192.168.244.248:80   ::ffff:96.28.7.9:47970
+tcp        0      0 ::ffff:192.168.244.248:80   ::ffff:131.123.21.115:7224
+tcp        0      0 ::ffff:192.168.244.248:80   ::ffff:10.24.1.11:30183
+tcp        0      0 ::ffff:192.168.244.248:80   ::ffff:157.55.39.89:29336
+tcp        0      0 ::ffff:192.168.244.248:80   ::ffff:131.123.21.115:61315
 ```  
 Run the netstat command several times to see if the IP addresses are changing or remain the same.  If you see some addresses over and over, UCit may be able to block those addresses from the DRC.
 
