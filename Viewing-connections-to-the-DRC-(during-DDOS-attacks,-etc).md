@@ -6,5 +6,7 @@ Use the steps below to view the current connections to the DRC:
 
 1. Run the netstat command to see all of the server's connections.  Filter the results to only show connections to the DRC servers's port 80 (192.168.244.248:80):<br />` netstat -plant | grep '192.168.244.248:80'`
 
-1. The column of IP addresses on the right represents connections to the DRC.  If you see very many connections from the same IP address(es), those machines may be involved in an attack that is overloading the DRC server.  Run the netstat command several times to see if the IP addresses are changing or remain the same.  If they remain the same, UCit may be able to block those addresses from the DRC.
+1. In the output you see, the column of IP addresses on the right represents connections to the DRC.  If you see very many connections from the same IP address(es), those machines may be involved in an attack that is overloading the DRC server.  
+
+Run the netstat command several times to see if the IP addresses are changing or remain the same.  If they remain the same, UCit may be able to block those addresses from the DRC.
 
