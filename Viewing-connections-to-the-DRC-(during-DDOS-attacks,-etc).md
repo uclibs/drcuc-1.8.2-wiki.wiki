@@ -4,6 +4,8 @@ Use the steps below to view the current connections to the DRC:
 
 1. Log into the production DRC server:<br />`ssh libdspprod.private`
 
+1. View the current dspace log in /usr/local/dspace/log to see if there are lots of entries with _maximum number of sessions exceeded_.  If so, the DRC server is likely being overloaded.  Proceed to the next step.<br />`tail -n 200 /usr/local/dspace/log/dspace.log.2014-11-16` (replace the date with current day)
+
 1. Run the **netstat** command to see all of the server's connections.  Filter the results to only show connections to the DRC server's port 80 (192.168.244.248:80):<br />` netstat -plant | grep '192.168.244.248:80'`
 
 1. In the output you see, the column of IP addresses on the right represents connections to the DRC.  If you see dozens of connections from the same IP address(es), those machines may be involved in an attack that is overloading the DRC server.
